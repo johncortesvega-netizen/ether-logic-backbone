@@ -55,3 +55,39 @@ lake env lean -j1 ALETHEIA_393_A64_PROVENANCE_LOCKED.lean
   remains open and is not settled by this receipt.
 
 The backbone, not the verdict.
+
+## Prerequisites and cost
+
+Read this before starting: reproduction is not a quick check.
+
+- Install [elan](https://github.com/leanprover/elan), the Lean toolchain
+  manager. It reads `lean-toolchain` and installs the pinned
+  `leanprover/lean4:v4.36.0` toolchain (Lean 4.36.0, with Lake) for you.
+- Network access is required: elan downloads the toolchain, Lake clones
+  Mathlib and its dependencies at the revisions pinned in
+  `lake-manifest.json` (Mathlib rev
+  `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), and
+  `lake exe cache get` downloads the prebuilt Mathlib cache.
+- Budget 7+ GB of free disk for the toolchain, the Mathlib cache and
+  build output under `.lake/` (which is git-ignored; do not commit it).
+- Budget roughly 15-25 minutes of wall time for the single-threaded
+  (`-j1`) check of the locked file, on top of the download time above.
+  The `-j1` flag is deliberate: it keeps the check deterministic and
+  within modest memory, at the cost of speed.
+- Do not edit the locked file
+  `ALETHEIA_393_A64_PROVENANCE_LOCKED.lean` to make the check pass, and
+  do not run `lake update`: that would move the pinned revisions in
+  `lake-manifest.json` and break the reproduction.
+
+CI runs exactly these steps on every push to `main` and on manual
+ dispatch (`.github/workflows/reproduce.yml`): `lake exe cache get`,
+then `lake env lean -j1 ALETHEIA_393_A64_PROVENANCE_LOCKED.lean`,
+and fails if `sorryAx` appears in the output.
+
+## Second-run receipt
+
+- Second run: 1183 s wall time (about 19.7 minutes), single-threaded
+  (`-j1`), same locked file and toolchain as above.
+- Result: exit 0, `sorryAx`: none.
+- This sits inside the 15-25 minute budget above; the first run's
+  844 s is the fast end, not the expectation.
