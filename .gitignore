@@ -1,0 +1,10 @@
+# Lean / Lake build output and downloaded dependencies
+.lake/
+lake-packages/
+*.olean
+*.ilean
+*.trace
+
+# Editor / OS noise
+*~
+.DS_Store
