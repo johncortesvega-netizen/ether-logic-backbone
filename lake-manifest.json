@@ -19,7 +19,7 @@
       "type": "git",
       "subDir": null,
       "scope": "leanprover-community",
-      "rev": "054b228ce0ac61d767c6e71ba3a24728f191b72",
+      "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
       "name": "plausible",
       "manifestFile": "lake-manifest.json",
       "inputRev": "main",
