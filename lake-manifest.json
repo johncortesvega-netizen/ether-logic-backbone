@@ -31,7 +31,7 @@
       "type": "git",
       "subDir": null,
       "scope": "leanprover-community",
-      "rev": "4fb58e749ef3c0395fe274f6cab70c2ea85f1c9",
+      "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
       "name": "LeanSearchClient",
       "manifestFile": "lake-manifest.json",
       "inputRev": "main",
